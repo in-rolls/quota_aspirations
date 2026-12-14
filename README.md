@@ -1,6 +1,6 @@
 # Women Leaders and Adolescent Aspirations
 
-Python replication and robustness analysis of:
+R replication and robustness analysis of:
 
 > Beaman, L., Duflo, E., Pande, R., & Topalova, P. (2012).
 > "Female Leadership Raises Aspirations and Educational Attainment for Girls:
@@ -89,12 +89,8 @@ One outcome (no_housewife) shows p < 0.05 with cluster-robust standard errors. A
 ## Running the Code
 
 ```bash
-pip install -r requirements.txt
-
-python scripts/01_replicate.py --data-dir data
-python scripts/02_robustness.py --data-dir data
-python scripts/03_mechanisms.py --data-dir data
-python scripts/04_sensitivity.py --data-dir data
+make run    # runs scripts/01_replicate.R through scripts/04_sensitivity.R
+make check  # runs the full pipeline, lintr, and testthat checks
 ```
 
 ## Output Files
@@ -113,7 +109,7 @@ python scripts/04_sensitivity.py --data-dir data
 
 ## Codebook
 
-Variable definitions are in [scripts/codebook.py](scripts/codebook.py).
+Variable definitions and data-loading helpers live in [R/aspirations.R](R/aspirations.R).
 
 **Key variables:**
 

@@ -1,3 +1,8 @@
 .DS_Store
-/scripts/__pycache__
+__pycache__/
 *.pyc
+.pytest_cache/
+data/*.zip
+data/beaman/
+data/ICPSR_36151/
+data/dataverse_files/

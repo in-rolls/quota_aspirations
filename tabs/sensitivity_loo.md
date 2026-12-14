@@ -1,8 +1,6 @@
-## Leave-One-Out Sensitivity
+## Leave-One-GP-Out Sensitivity (no_housewife)
 
-| Outcome       |   Original p | LOO p > 0.05   |   Worst p |
-|:--------------|-------------:|:---------------|----------:|
-| no_housewife  |        0.036 | 8/20           |     0.067 |
-| wish_graduate |        0.698 | 20/20          |     0.939 |
-| marry_after18 |        0.069 | 15/20          |     0.135 |
-| wish_pradhan  |        0.801 | 20/20          |     0.966 |
+|outcome      | n_gps| min_coef| max_coef| share_p_lt_05|
+|:------------|-----:|--------:|--------:|-------------:|
+|no_housewife |   162|   0.0787|   0.1051|          0.92|
+
