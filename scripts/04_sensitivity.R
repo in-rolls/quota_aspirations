@@ -12,7 +12,7 @@ source("R/aspirations.R")
 
 run_ceiling_analysis <- function(teen, draws = 999L) {
   combos <- list(
-    "All four (replication)" = ASPIRATION_OUTCOMES,
+    "All four (local index)" = ASPIRATION_OUTCOMES,
     "Ceiling only" = c("no_housewife", "marry_after18"),
     "Non-ceiling only" = c("wish_graduate", "wish_pradhan")
   )

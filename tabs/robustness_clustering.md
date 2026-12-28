@@ -1,3 +1,5 @@
+> Historical output. The current pipeline does not produce this table. See the [current estimates](inference_summary.md) for revised coding and inference.
+
 ## Clustering Sensitivity
 
 | Outcome       |   Coefficient |   SE (GP) |   SE (Household) |   SE (Village) |

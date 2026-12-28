@@ -49,10 +49,10 @@ main <- function() {
 
   gs_tbl <- summarize_women_outcomes(women, c(
     heard_gs = "Heard of GS",
-    any_gs_activity = "Any GS activity",
-    spoke_gs = "Spoke at last GS"
+    any_gs_activity = "Any activity marked",
+    spoke_gs = "Spoke at last meeting"
   ))
-  write_md_table(gs_tbl, "tabs/mechanisms_gram_sabha.md", "Gram Sabha Participation (Women Only)")
+  write_md_table(gs_tbl, "tabs/mechanisms_gram_sabha.md", "Gram Sabha and Gram Sansad Participation (Women Only)")
 
   pol_tbl <- summarize_women_outcomes(women, c(
     voted_gp = "Voted in last GP",
@@ -63,7 +63,7 @@ main <- function() {
   summary_outcomes <- c(
     approached = "Approached pradhan",
     knows_pradhan = "Knows pradhan name",
-    spoke_gs = "Spoke at gram sabha"
+    spoke_gs = "Spoke at last meeting"
   )
   summary_tbl <- bind_rows(lapply(names(summary_outcomes), function(v) {
     m <- fit_simple(women, v)

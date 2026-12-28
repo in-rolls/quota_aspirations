@@ -22,16 +22,20 @@ main <- function() {
     tibble(
       Table = if_else(y %in% ASPIRATION_OUTCOMES, 2L, 3L),
       Outcome = y,
-      Coefficient = round(b, 4),
-      `p (raw)` = round(p_raw, 4),
-      `p (wild)` = round(p_wild, 4)
+      Coefficient = b,
+      `p (raw)` = p_raw,
+      `p (wild)` = p_wild,
+      N = nobs(fit),
+      GPs = n_distinct(teen$AA0_2b[!is.na(teen[[y]])])
     )
   })
   summary_tbl <- bind_rows(rows) |>
     mutate(
-      `p (Bonferroni)` = round(p.adjust(.data$`p (raw)`, method = "bonferroni"), 4),
-      `p (BH)` = round(p.adjust(.data$`p (raw)`, method = "BH"), 4)
-    )
+      `p (Bonferroni)` = p.adjust(.data$`p (raw)`, method = "bonferroni"),
+      `p (BH)` = p.adjust(.data$`p (raw)`, method = "BH")
+    ) |>
+    relocate(N, GPs, .after = last_col()) |>
+    mutate(across(where(is.double), ~ round(.x, 4)))
   write_md_table(summary_tbl, "tabs/inference_summary.md", "Inference Summary Dashboard")
 
   gps <- sort(unique(teen$AA0_2b))
@@ -54,9 +58,9 @@ main <- function() {
   write_md_table(loo_summary, "tabs/sensitivity_loo.md", "Leave-One-GP-Out Sensitivity (no_housewife)")
 
   p_loo <- ggplot(loo, aes(x = .data$estimate)) +
-    geom_histogram(bins = 25, fill = "#08519C", colour = "white", alpha = 0.85) +
+    geom_histogram(bins = 25, fill = "#08519C", color = "white", alpha = 0.85) +
     geom_vline(xintercept = summary_tbl$Coefficient[summary_tbl$Outcome == "no_housewife"],
-               linetype = "dashed", colour = "grey20") +
+               linetype = "dashed", color = "grey20") +
     labs(
       title = "Leave-one-GP-out distribution: no_housewife (Twice x Female)",
       x = "Estimated interaction coefficient",

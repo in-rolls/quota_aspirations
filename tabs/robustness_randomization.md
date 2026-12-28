@@ -1,3 +1,5 @@
+> Historical output. The current pipeline does not produce this table. See the [current estimates](inference_summary.md) for revised coding and inference.
+
 ## Randomization Inference
 
 | Outcome       |   Coefficient |   p (permutation) | 95% null CI      |

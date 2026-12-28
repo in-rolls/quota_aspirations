@@ -18,11 +18,11 @@ main <- function() {
   t2_base <- bind_rows(lapply(ASPIRATION_OUTCOMES, function(y) {
     tibble(
       Outcome = y,
-      Boys = round(mean(nr[[y]][nr$boy == 1L], na.rm = TRUE), 3),
-      Girls = round(mean(nr[[y]][nr$girl == 1L], na.rm = TRUE), 3),
-      Gap = round(Girls - Boys, 3)
+      Boys = mean(nr[[y]][nr$boy == 1L], na.rm = TRUE),
+      Girls = mean(nr[[y]][nr$girl == 1L], na.rm = TRUE),
+      Gap = Girls - Boys
     )
-  }))
+  })) |> mutate(across(where(is.numeric), ~ round(.x, 3)))
   write_md_table(t2_base, "tabs/table2_baselines.md", "Table 2: Never-Reserved Baselines")
 
   fmt_est <- function(b, s) {
@@ -65,8 +65,8 @@ main <- function() {
       outcome = factor(.data$outcome, levels = rev(ASPIRATION_OUTCOMES))
     )
   p <- ggplot(plot_df, aes(x = .data$diff, y = .data$outcome)) +
-    geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3) +
-    geom_pointrange(aes(xmin = .data$lower, xmax = .data$upper), shape = 16, size = 0.4, colour = "#08519C") +
+    geom_vline(xintercept = 0, color = "grey60", linewidth = 0.3) +
+    geom_pointrange(aes(xmin = .data$lower, xmax = .data$upper), shape = 16, size = 0.4, color = "#08519C") +
     labs(
       title = "Twice-reserved x Female interaction (Table 2)",
       x = "Differential effect on girls vs. boys (95% CI, GP-clustered)",

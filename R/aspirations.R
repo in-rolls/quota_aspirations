@@ -111,7 +111,10 @@ load_teen_data <- function(data_dir = resolve_data_dir()) {
   age_m[age_m %in% c(99, 999)] <- NA_real_
 
   grade <- if ("A1_7" %in% names(teen)) as.numeric(teen$A1_7) else NA_real_
-  grade[grade %in% c(16, 99, 999)] <- NA_real_
+  # The companion pradhan survey labels A1_7 codes 15 and 16 as less than
+  # one completed class and never attended. The roster lacks value labels.
+  grade[grade %in% c(15, 16)] <- 0
+  grade[grade %in% c(99, 999)] <- NA_real_
 
   teen |>
     mutate(
@@ -189,13 +192,20 @@ load_adult_data <- function(data_dir = resolve_data_dir()) {
       knows_prev_pradhan = recode_knows(.data$D1_1b_rem),
       knows_mla = recode_knows(.data$D1_1c_rem),
       heard_gs = recode_12(.data$D3_1),
-      spoke_gs = recode_12(.data$D3_12),
+      # The follow-up is skipped for speakers identified by the routing check.
+      spoke_gs = case_when(
+        .data$D3_11_chk == 1 ~ 1,
+        .data$D3_11_chk == 2 ~ recode_12(.data$D3_12),
+        TRUE ~ NA_real_
+      ),
       voted_gp = recode_12(.data$D1_3),
       reads_paper = recode_12(.data$D1_2)
     )
 
-  any_act <- apply(as.matrix(adult[attend_cols]), 1L, function(r) any(r == 1, na.rm = TRUE))
-  adult$any_gs_activity <- as.numeric(any_act)
+  # D3_11_5 is text. Mixing it with labeled numeric columns in a matrix
+  # pads the numeric values with spaces and loses affirmative responses.
+  marks <- lapply(adult[attend_cols], function(v) v %in% 1)
+  adult$any_gs_activity <- as.numeric(Reduce(`|`, marks))
   add_e_agree(adult)
 }
 

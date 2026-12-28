@@ -1,6 +1,6 @@
 # Women Leaders and Adolescent Aspirations
 
-R replication and robustness analysis of:
+Partial R replication and robustness analysis of:
 
 > Beaman, L., Duflo, E., Pande, R., & Topalova, P. (2012).
 > "Female Leadership Raises Aspirations and Educational Attainment for Girls:
@@ -9,7 +9,7 @@ R replication and robustness analysis of:
 
 ## Overview
 
-This repository replicates the main tables from Beaman et al. (2012) and conducts inference robustness checks. The paper examines whether exposure to female political leaders affects adolescent girls' aspirations in rural India, exploiting random assignment of village council seats to women.
+This repository compares selected outcomes from Tables 2 and 3 of Beaman et al. (2012). The paper adjusts for village characteristics. Here each adolescent gets equal weight and the regressions include only sex, reservation history and their interactions. The paper examines whether exposure to female political leaders affects adolescent girls' aspirations in rural India, exploiting random assignment of village council seats to women.
 
 ## Comparison-group means
 
@@ -24,24 +24,11 @@ The table compares published and reproduced means in never-reserved villages. Di
 
 ## Estimates and uncertainty
 
-P-values for the twice-reserved × female interaction across all seven outcomes:
+The [generated estimates and p-values](tabs/inference_summary.md) compare the girls-minus-boys gap in twice-reserved village councils (GPs) with the gap in never-reserved councils. A positive coefficient means the gap shifts toward girls. For example, the grade contrast combines a 0.312 grade increase for girls and a 0.366 grade decrease for boys relative to their respective comparison means.
 
-| Table | Outcome | Coefficient | p (raw) | p (wild) | p (Bonferroni) | p (BH) |
-|------:|:--------|------------:|--------:|---------:|---------------:|-------:|
-| 2 | no_housewife | 0.089 | 0.036 | 0.051 | 0.252 | 0.160 |
-| 2 | marry_after18 | 0.089 | 0.069 | 0.131 | 0.480 | 0.160 |
-| 3 | can_read_write | 0.062 | 0.069 | 0.101 | 0.479 | 0.160 |
-| 2 | wish_graduate | 0.018 | 0.698 | 0.667 | 1.000 | 0.801 |
-| 2 | wish_pradhan | -0.014 | 0.801 | 0.768 | 1.000 | 0.801 |
-| 3 | attends_school | 0.023 | 0.754 | 0.879 | 1.000 | 0.801 |
-| 3 | grade_completed | 0.153 | 0.485 | 0.434 | 1.000 | 0.801 |
+Two of seven contrasts have GP-clustered p-values below 0.05. Only grade completed remains below 0.05 with the wild cluster bootstrap. Neither passes the seven-test Bonferroni or Benjamini-Hochberg (BH) adjustment. Both adjustments use the unrounded GP-clustered p-values for these seven interactions. They cover neither the ancillary analyses nor the paper's index tests.
 
-**Notes on inference corrections:**
-- **Wild cluster bootstrap** addresses the small number of clusters (20 GPs in the twice-reserved cell) using Cameron, Gelbach & Miller (2008).
-- **Bonferroni** controls family-wise error rate across seven tests.
-- **BH** (Benjamini-Hochberg) controls false discovery rate.
-
-One outcome (no_housewife) shows p < 0.05 with cluster-robust standard errors. After wild bootstrap correction, p = 0.051. After Bonferroni correction across all seven outcomes, no outcome reaches p < 0.05.
+The bootstrap imposes the null with Rademacher weights, 999 draws and seeds 43–49 in table order. The occupation result is close enough to 0.05 for simulation noise to matter. [Leaving one GP out](tabs/sensitivity_loo.md) measures influence on that estimate. The overlapping samples give no independent replications.
 
 ## Data
 
@@ -49,14 +36,13 @@ One outcome (no_housewife) shows p < 0.05 with cluster-robust standard errors. A
 - [Harvard Dataverse (J-PAL)](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/O3UKFO)
 - [Stanford Redivis](https://stanford.redivis.com/datasets/q707-5rwxymgw0/tables)
 
-**Required files:**
+Place these four files in `data/` or `data/beaman/`. Of 3,680 adolescents, 3,642 match the roster by household and member. All matched adolescents are 11–15 years old and have a matched GP.
 
 | File | Rows | Description |
 |------|------|-------------|
 | `powerful_women_in_india_teenager_survey.dta` | 3,680 | Adolescent aspirations |
 | `powerful_women_in_india_pradhan_seats_reserved_for_women.dta` | 165 | Treatment assignment |
 | `powerful_women_in_india_household_roster.dta` | 37,263 | Demographics |
-| `powerful_women_in_india_household_survey.dta` | 7,425 | Location data |
 | `powerful_women_in_india_adult_survey.dta` | 13,508 | Adult attitudes |
 
 **Treatment cells:**
@@ -66,15 +52,12 @@ One outcome (no_housewife) shows p < 0.05 with cluster-robust standard errors. A
 
 ## Methods
 
-### Robustness Checks
+### Measurement and sample limits
 
-| Method | Purpose | Reference |
-|--------|---------|-----------|
-| Wild cluster bootstrap | Small-sample cluster inference | Cameron, Gelbach & Miller (2008) |
-| Bonferroni / Holm | Family-wise error rate control | |
-| Benjamini-Hochberg | False discovery rate control | |
-| Randomization inference | Permutation-based p-values | |
-| Alternative clustering | GP, household, village levels | |
+- The roster lacks value labels for highest education achieved. We use the matching `A1_7` labels in the companion pradhan survey. Codes 15 (did not complete class 1) and 16 (never attended) both mean zero grades completed. The earlier coding retained 15 as a grade and dropped 16. This change moves the gap estimate from 0.153 to 0.679 grades. The paper reports 0.681. In never-reserved GPs, the revised means are 5.528 for boys and 5.388 for girls, versus 5.538 and 5.409 in the paper.
+- We use current attendance (`A1_8`). The paper describes ever attending in the text and labels Table 3 as attendance. Current attendance covers 2,062 adolescents in 99 GPs (43 never, 42 once and 14 twice reserved). All 63 remaining GPs lack `A1_8`. Some respondents still report a school type in `A1_9`. Treating every blank as absence would therefore be questionable.
+- The [local four-item index](tabs/sensitivity_ceiling.md) includes the wish to be pradhan. The paper's normalized average instead includes a high-education job aspiration.
+- [Meeting activity](tabs/mechanisms_gram_sabha.md) counts any mark in `D3_11_1` through `D3_11_6` among all women, including observation. Speaking covers women with an identified answer at their last Gram Sabha or Gram Sansad meeting. We use the routing check `D3_11_chk` for speakers who skip `D3_12`, then the follow-up for the rest. The check sometimes disagrees with the speaking checkbox. Comparisons among attendees can reflect who attends.
 
 ### Sensitivity Analysis
 
@@ -82,14 +65,14 @@ One outcome (no_housewife) shows p < 0.05 with cluster-robust standard errors. A
 |----------|---------|
 | Leave-one-out | Influence of individual GPs |
 | Ceiling effects | Boys near 100% on some outcomes |
-| Age placebo | Adults socialized pre-1993 |
+| Age placebo | Compare women 35 and older with younger women |
 | Unused survey items | E_1 to E_10 gender attitudes |
 | Time use | School attendance, domestic chores |
 
 ## Running the Code
 
 ```bash
-make run    # runs scripts/01_replicate.R through scripts/04_sensitivity.R
+make analysis  # runs scripts/01_replicate.R through scripts/04_sensitivity.R
 make check  # runs the full pipeline, lintr, and testthat checks
 ```
 
@@ -100,12 +83,9 @@ make check  # runs the full pipeline, lintr, and testthat checks
 | `tabs/inference_summary.md` | Combined p-values across corrections |
 | `tabs/table2_baselines.md` | Aspiration baselines |
 | `tabs/table2_coefficients.md` | Aspiration treatment effects |
-| `tabs/table3_baselines.md` | Education baselines |
 | `tabs/table3_education.md` | Education treatment effects |
-| `tabs/robustness_wild_bootstrap_all.md` | Wild bootstrap for all outcomes |
-| `tabs/robustness_multiple_testing_all.md` | Multiple testing corrections |
-| `tabs/robustness_clustering.md` | Alternative clustering |
-| `tabs/robustness_randomization.md` | Randomization inference |
+
+Historical tables named `robustness_*`, `table3_baselines.md` and `table3_time_use.md` are outside the current build and can contain earlier definitions and estimates.
 
 ## Codebook
 
@@ -115,17 +95,11 @@ Variable definitions and data-loading helpers live in [R/aspirations.R](R/aspira
 
 | Variable | Source | Coding |
 |----------|--------|--------|
-| `no_housewife` | `B1_3` | 1 if occupation ≠ housewife |
-| `wish_graduate` | `B1_1` | 1 if `B1_1 == 13` |
-| `marry_after18` | `B1_2` | 1 if `B1_2 >= 19` |
-| `wish_pradhan` | `B1_4` | 1 if `B1_4 == 1` |
+| `no_housewife` | `B1_3` | 0 for housework and listed family-directed answers, 1 otherwise (see `HOUSEWIFE_STRINGS`) |
+| `wish_graduate` | `B1_1` | 1 for graduate or above (13), 0 otherwise, including unknown (999) |
+| `marry_after18` | `B1_2` | 1 for 19 or higher, excluding 99 and 999. Unlabeled 777 counts as 1 under this rule |
+| `wish_pradhan` | `B1_4` | 1 for yes, 0 for no, other codes omitted |
 | `twice_res` | Treatment | 1 if reserved both cycles |
-
-## Caveats
-
-- 162 of 165 GPs match between treatment and household files
-- Wild bootstrap uses Rademacher weights imposing the null
-- Bootstrap p-values shift slightly across runs; use `--bootstrap-reps 4999` for stability
 
 ## License
 
