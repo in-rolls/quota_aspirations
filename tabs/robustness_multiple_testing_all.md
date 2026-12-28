@@ -1,3 +1,5 @@
+> Historical output. The current pipeline does not produce this table. See the [current estimates](inference_summary.md) for revised coding and inference.
+
 ## Multiple Testing Corrections - All Outcomes
 
 |   Table | Outcome         |   Coefficient | p (raw)   |   p (Bonferroni) |   p (Holm) |   p (BH) |

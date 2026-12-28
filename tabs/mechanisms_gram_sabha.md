@@ -1,8 +1,8 @@
-## Gram Sabha Participation (Women Only)
+## Gram Sabha and Gram Sansad Participation (Women Only)
 
-|Outcome          |Baseline (NR) |Once (coef, p)  |Twice (coef, p) |
-|:----------------|:-------------|:---------------|:---------------|
-|Heard of GS      |0.560         |-0.036 (p=0.23) |+0.043 (p=0.31) |
-|Any GS activity  |0.001         |-0.000 (p=0.69) |-0.001 (p=0.08) |
-|Spoke at last GS |0.066         |-0.041 (p=0.10) |-0.066 (p=0.00) |
+|Outcome               |Baseline (NR) |Once (coef, p)  |Twice (coef, p) |
+|:---------------------|:-------------|:---------------|:---------------|
+|Heard of GS           |0.560         |-0.036 (p=0.23) |+0.043 (p=0.31) |
+|Any activity marked   |0.065         |-0.014 (p=0.14) |-0.002 (p=0.87) |
+|Spoke at last meeting |0.304         |-0.103 (p=0.03) |-0.049 (p=0.42) |
 

@@ -1,3 +1,5 @@
+> Historical output. The current pipeline does not produce this table. See the [current estimates](inference_summary.md) for revised coding and inference.
+
 ## Table 3: Time Use - Treatment Effects
 
 | Activity                 |   Boys (NR) |   Girls (NR) | Twice:Female   |   p-value |
